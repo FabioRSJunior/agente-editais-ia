@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Editais de IA abertos</title>
+<style>
+ body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:1000px;margin:32px auto;padding:0 16px;color:#1f2933}
+ h1{margin-bottom:4px} .sub{color:#52606d;margin-top:0}
+ .kpis{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+ .kpi{border:1px solid #d9e2ec;border-radius:8px;padding:10px 14px;min-width:130px}
+ .kpi b{display:block;font-size:24px}
+ table{border-collapse:collapse;width:100%;font-size:14px} th,td{border-bottom:1px solid #e4e7eb;padding:8px;text-align:left;vertical-align:top}
+ th{background:#f5f7fa} .aberto{color:#0b7a3e;font-weight:600} .sem{color:#9a6700}
+ details{margin-top:28px;color:#52606d}
+</style>
+</head>
+<body>
+<h1>Editais de IA com inscrição aberta</h1>
+<p class="sub">Gerado em {{ m.data }} pelo modelo local <code>{{ m.modelo }}</code>, em {{ m.minutos }} min.</p>
+<div class="kpis">
+ <div class="kpi"><b>{{ m.links_encontrados }}</b>links encontrados</div>
+ <div class="kpi"><b>{{ m.paginas_analisadas_pelo_llm }}</b>páginas lidas pelo LLM</div>
+ <div class="kpi"><b>{{ m.editais_ia_abertos }}</b>editais de IA abertos</div>
+ <div class="kpi"><b>{{ m.descartados }}</b>descartados</div>
+</div>
+<table>
+<tr><th>Edital</th><th>Instituição</th><th>Público</th><th>Prazo</th><th>Valor</th></tr>
+{% for e in editais %}
+<tr>
+ <td><a href="{{ e.url }}">{{ e.titulo }}</a><br><small>{{ e.resumo }}</small></td>
+ <td>{{ e.instituicao }}</td><td>{{ e.publico_alvo }}</td>
+ <td>{% if e.prazo_aberto %}<span class="aberto">{{ e.prazo_inscricao }}</span>{% else %}<span class="sem">{{ e.prazo_inscricao }}</span>{% endif %}</td>
+ <td>{{ e.valor }}</td>
+</tr>
+{% endfor %}
+</table>
+<details><summary>Descartados ({{ descartados|length }}) e motivo</summary>
+<ul>{% for d in descartados %}<li><a href="{{ d.url }}">{{ d.titulo }}</a>: {{ d.motivo }}</li>{% endfor %}</ul>
+</details>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# saidas geradas a cada execucao
+/relatorio.html
+/resultado.json
+*.log
+__pycache__/
+.venv/
+venv/
